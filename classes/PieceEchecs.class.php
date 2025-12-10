@@ -1,20 +1,21 @@
 <?php
-class PieceEchecs
+    abstract class PieceEchecs
 {
 
     //donées membres 
     public const BLANCHE= 1;
     public const NOIR = 2;
-    private int $x;
-    private int $y;
+    protected int $x;
+    protected int $y;
     private int $couleur;
 
 
     //constructeur
     public function __construct(int $couleur, int $x , int $y)
     {
-        $this->setX($x);
         $this->setCouleur($couleur);
+        $this->setX($x);
+        $this->setY($y);
     }
 
     // ---------------------ACCESSEURS-----------------------
@@ -33,28 +34,24 @@ class PieceEchecs
     public function setX(int $x): void
     {
         if ($x < 1) {
-            $this->x = 1;
+             throw new  PieceEchecsException("Erreur : La valeur de X doit etre obligatoirement comprise entre 1 et 8");
         } else if ($x > 8) {
-            $this->x = 8;
-        } else if ($x >= 1 && $x <= 8) {
+             throw new  PieceEchecsException("Erreur : La valeur de X doit etre obligatoirement comprise entre 1 et 8");
+        } else  {
             $this->x = $x; 
-        } else {
-            throw new  PieceEchecsException("Erreur : La valeur de X doit etre obligatoirement comprise entre 1 et 8");
-        }                                                                                                                                                                                                        
+        }                                                                                                                                                                                                    
                                          
     }                      
 
     public function setY(int $y): void
     {
         if ($y < 1) {
-            $this->y = 1;
-        } else if ($y > 8) {
-            $this->y = 8;
-        } else if ($y >= 1 && $y <= 8) {
-            $this->y = $y;
-        } else {
             throw new PieceEchecsException("Erreur : La valeur de Y  doit etre obligatoirement comprise entre 1 et 8" );
-        }
+        } else if ($y > 8) {
+            throw new PieceEchecsException("Erreur : La valeur de Y  doit etre obligatoirement comprise entre 1 et 8" );
+        } else {
+            $this->y = $y;
+        } 
     }
 
     
@@ -85,5 +82,6 @@ class PieceEchecs
         return $this->couleur;
     }
 
+    public abstract function peutAllerA(int $posX, int $posY): bool;
 }
 
