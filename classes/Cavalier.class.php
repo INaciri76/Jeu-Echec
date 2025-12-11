@@ -1,6 +1,7 @@
 <?php
 require_once "PieceEchecs.class.php";
 class Cavalier extends PieceEchecs {
+    
     //pas de nouvelles données membres 
     //Pas besoin de constructeur 
 
