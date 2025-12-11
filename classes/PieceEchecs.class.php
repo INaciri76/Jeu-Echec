@@ -82,6 +82,13 @@
         return $this->couleur;
     }
 
-    public abstract function peutAllerA(int $posX, int $posY): bool;
-}
+    protected function estDanslEchequier(int $posX, int $posY) : bool{
+         if ($posX < 1 || $posX > 8 || $posY < 1 || $posY > 8) return false;
+         return true;
+    }
 
+    public abstract function peutAllerA(int $posX, int $posY): bool;
+
+    public abstract  function PeutManger(PieceEchecs $piece) : bool;
+
+}
